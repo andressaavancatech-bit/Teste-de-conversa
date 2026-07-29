@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Chat em Tempo Real</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="sidebar-section user-auth-section">
+                <h3>👤 Meu Perfil</h3>
+                <div id="user-info" class="user-info hidden">
+                    <img id="user-photo" src="https://via.placeholder.com/40" alt="Foto de Perfil">
+                    <span id="user-display-name">Usuário</span>
+                    <button id="logout-btn" class="btn-secondary">Sair</button>
+                </div>
+                <div id="auth-prompt" class="auth-prompt">
+                    <input type="text" id="login-username" placeholder="Seu nome para o chat..." />
+                    <button id="login-btn">Entrar</button>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="sidebar-section group-section">
+                <h3>👥 Grupos e Convites</h3>
+                <div id="group-actions" class="group-actions hidden">
+                    <div class="action-row">
+                        <input type="text" id="new-group-name" placeholder="Nome do novo grupo..." />
+                        <button id="create-group-btn">Criar Grupo</button>
+                    </div>
+                    <div class="action-row">
+                        <input type="text" id="invite-code-input" placeholder="Código do Convite..." />
+                        <button id="join-group-btn" class="btn-accent">Entrar c/ Convite</button>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="sidebar-section">
+                <h3>💬 Minhas Conversas</h3>
+                <ul id="chat-list" class="chat-list">
+                    <li class="chat-item active" data-group-id="geral"># Geral</li>
+                </ul>
+            </div>
+
+            <hr class="divider">
+
+            <div class="sidebar-section">
+                <h3>🎨 Customização</h3>
+                <div class="theme-options">
+                    <label>Cor de Fundo:</label>
+                    <input type="color" id="bg-color-picker" value="#f0f2f5">
+
+                    <label>Tema dos Balões:</label>
+                    <select id="bubble-theme-picker">
+                        <option value="blue">Azul Suave</option>
+                        <option value="green">Verde Chat</option>
+                        <option value="dark">Modo Escuro</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+
+        <main class="chat-container">
+            <div class="chat-header">
+                <div>
+                    <h2 id="current-chat-title">💬 Chat da Turma (# Geral)</h2>
+                    <small id="current-group-invite" class="hidden">Código do Convite: <strong
+                            id="invite-code-display">XXXX</strong></small>
+                </div>
+                <div class="call-controls">
+                    <button id="start-call-btn" disabled>📞 Iniciar Chamada</button>
+                    <button id="hangup-btn" class="btn-secondary hidden">❌ Desligar</button>
+                </div>
+            </div>
+
+            <div id="video-grid" class="video-grid hidden">
+                <div class="video-wrapper">
+                    <video id="local-video" autoplay playsinline muted></video>
+                    <span>Você</span>
+                </div>
+                <div class="video-wrapper">
+                    <video id="remote-video" autoplay playsinline></video>
+                    <span>Outro Usuário</span>
+                </div>
+            </div>
+
+            <div id="chat-box" class="chat-box"></div>
+
+            <div class="input-area">
+                <div class="message-input-wrapper">
+                    <input type="text" id="message" placeholder="Digite sua mensagem..." disabled />
+                    <button id="emoji-btn" title="Inserir Emoji">😀</button>
+                </div>
+                <button id="send-btn" disabled>Enviar</button>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
